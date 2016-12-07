@@ -1,4 +1,5 @@
-Welcome to the TensorFlowGPUonUbuntu wiki!
+We have found that Ubuntu hangs when shutting down on the Dell Alienware Aurora R5. If you have the issue, take a look at the [Shutdown Hangs Issue](#Shutdown Hangs Issue) section below.
+
 
 # Installing Ubuntu 16.04 LTS on an Alienware Aurora R5 with NVIDIA GPU support (Dual boot Windows)
 
@@ -61,3 +62,28 @@ nvidia-settings
 This command should open a configuration window listing your current GPU.
 
 Et voila!
+
+# Shutdown Hangs Issue
+If your PC hangs when shutting down, press `ESC` on your keyboard and look at the displayed lines. If you recognise the following lines, in particular the bug from `i2c_dw_isr` in `i2c-designware-core`, then this solution can apply to you:
+
+     [OK] Reached target shutdown
+     [ 143.1 ] : BUG: Unable to handle kernel NULL pointer dereference at     (null)
+     [ 143.1 ] : IP:  [<ffffffffc0c5ba59>] i2c_dw_isr+0x349/0x730      [i2c-designware-core]
+     [ 143.1 ] : PGD 0
+     [ 143.1 ] : Ooops : 0000 [#1] SMP
+
+Create a new file in order to deactivate the module:
+
+     $ sudo gedit /etc/modprobe.d/blacklist-i2c-designware-core.conf
+
+and copy the following line in the conf file: 
+`install i2c-designware-core /bin/false`
+
+
+Now save and close the file.
+
+Reboot the machine once, and then try shutting down again, now the computer should shutdown ok.
+
+You can delete `/etc/modprobe.d/blacklist-i2c-designware-core.conf` if this fix does not work for you.
+
+Feedback appreciated :+1: 

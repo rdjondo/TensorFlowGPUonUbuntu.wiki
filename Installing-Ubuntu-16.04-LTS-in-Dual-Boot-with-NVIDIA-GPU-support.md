@@ -1,4 +1,4 @@
-We have found that Ubuntu hangs when shutting down on the Dell Alienware Aurora R5. If you have the issue, take a look at the [Shutdown Hangs Issue](#Shutdown Hangs Issue) section below.
+We have found that Ubuntu hangs or freezes when shutting down on the Dell Alienware Aurora R5. If you have the issue, take a look at the [Shutdown Hangs Issue](#Shutdown Hangs Issue) section below.
 
 
 # Installing Ubuntu 16.04 LTS on an Alienware Aurora R5 with NVIDIA GPU support (Dual boot Windows)

@@ -64,7 +64,7 @@ This command should open a configuration window listing your current GPU.
 Et voila!
 
 # Shutdown Hangs Issue
-If your PC hangs when shutting down, press `ESC` on your keyboard and look at the displayed lines. If you recognise the following lines, in particular the bug from `i2c_dw_isr` in `i2c-designware-core`, then this solution can apply to you:
+If your PC hangs when shutting down ( [impacts Linux versions below 4.13](https://github.com/torvalds/linux/commit/984277a041d5ee4a65aaadf0307d67a7c401e11c#diff-2358a6a06b14e785a47a6d1d1cac7c1c)  )   , press `ESC` on your keyboard and look at the displayed lines). If you recognise the following lines, in particular the bug from `i2c_dw_isr` in `i2c-designware-core`, then this solution can apply to you:
 
      [OK] Reached target shutdown
      [ 143.1 ] : BUG: Unable to handle kernel NULL pointer dereference at     (null)
